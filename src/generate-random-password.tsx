@@ -26,28 +26,21 @@ interface Form {
 const handleGeneratePassword = (values: Form) => {
   const { hideAfterCopy } = getPreferenceValues<Preferences>();
 
-  const length = values.length;
-  const lengthNumber = parseInt(length, 10);
-
+  const length = parseInt(values.length, 10);
   const useNumbers = Boolean(values.useNumbers);
   const useChars = Boolean(values.useChars);
 
-  if (!Number.isFinite(lengthNumber)) {
+  if (!Number.isFinite(length)) {
     showToast(Toast.Style.Failure, "Password length must be a number");
     return;
   }
 
-  if (lengthNumber < 5) {
-    showToast(Toast.Style.Failure, "Password length must be greater than 4");
+  if (length < 5 || length > 64) {
+    showToast(Toast.Style.Failure, "Password length must be between 5 and 64");
     return;
   }
 
-  if (lengthNumber > 64) {
-    showToast(Toast.Style.Failure, "Password length must be less than 65");
-    return;
-  }
-
-  const generatedPassword = generatePassword(lengthNumber, useNumbers, useChars);
+  const generatedPassword = generatePassword(length, useNumbers, useChars);
 
   Clipboard.copy(generatedPassword);
 
@@ -75,7 +68,7 @@ export default function Command() {
     >
       <Form.TextField
         id="length"
-        title="Enter password length (number of characters):"
+        title="Number of characters"
         placeholder="Enter a number between 5 and 64"
         storeValue={storePasswordLength}
       />
