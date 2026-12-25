@@ -62,5 +62,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 let app = NSApplication.shared
 let delegate = AppDelegate()
 app.delegate = delegate
-app.setActivationPolicy(.accessory)
+if Bundle.main.bundleIdentifier == Preferences.domain + ".copy" {
+    app.setActivationPolicy(.accessory)
+}
 app.run()

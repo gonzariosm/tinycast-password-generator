@@ -41,7 +41,7 @@ bundle() {
     plutil -insert CFBundleVersion -string "$version" "$info"
     plutil -insert CFBundleShortVersionString -string "$version" "$info"
     plutil -insert LSMinimumSystemVersion -string 14.0 "$info"
-    plutil -insert LSUIElement -bool YES "$info"
+    if [[ "$suffix" == ".copy" ]]; then plutil -insert LSUIElement -bool YES "$info"; fi
     codesign --force --sign - "$app"
     codesign --verify --strict "$app"
 }
