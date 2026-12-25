@@ -1,85 +1,96 @@
-# Password Generator para Tinycast
+# Password Generator for Tinycast
 
-Genera contraseñas aleatorias y frases memorables desde Tinycast en macOS.
-Funciona sin conexión, con Swift, AppKit y SwiftUI. Requiere un Mac con Apple
-Silicon y macOS 14 o posterior, además de los requisitos de tu versión de Tinycast.
+Generate random passwords and memorable passphrases from Tinycast on macOS.
+The app runs offline and uses Swift, AppKit, and SwiftUI. It requires an Apple
+silicon Mac running macOS 14 or later. Your Mac must also meet the system
+requirements for your version of Tinycast.
 
-## Instalación
+## Installation
 
-1. Descarga el ZIP de [Releases](https://github.com/gonzariosm/tinycast-password-generator/releases/latest)
-   o compila el proyecto localmente.
-2. Descomprime y mueve **Password Generator.app** a **~/Applications** o
-   **/Applications**. Mantén las dos aplicaciones auxiliares dentro del paquete.
-3. En Tinycast, busca uno de los nombres de la tabla. Si no aparece, comprueba
-   las carpetas de búsqueda en los ajustes de aplicaciones. Puedes asignar
-   favoritos o atajos a cada resultado.
+1. Download the ZIP from [Releases](https://github.com/gonzariosm/tinycast-password-generator/releases/latest)
+   or [build the app from source](#build-and-test).
+2. Unzip the archive and move **Password Generator.app** to `~/Applications`
+   or `/Applications`. Keep both helper apps inside the app bundle.
+3. Search Tinycast for any of the names below. If a result is missing, check
+   that Tinycast's application search scopes include the folder you chose.
+   You can add each result to your favorites or assign it a keyboard shortcut.
 
-| Buscar en Tinycast | Resultado |
+| Search in Tinycast | What it does |
 | --- | --- |
-| Password Generator · Generate Random Password | Abre la vista aleatoria, con longitud de 5 a 64, números y símbolos opcionales. |
-| Copy Random Password | Copia una contraseña nueva al instante, con preferencias independientes. |
-| Generate Memorable Password | Abre el editor de formato con el diccionario original en inglés. |
+| Password Generator or Generate Random Password | Opens the random password generator. Choose a length from 5 to 64 characters and whether to include numbers and symbols. |
+| Copy Random Password | Generates a password and copies it immediately using separate quick copy settings. |
+| Generate Memorable Password | Opens the format editor with the original English word list. |
 
-Se usa el [buscador de aplicaciones](https://tinycast.dev/docs/launcher/) de
-Tinycast, que también indexa los paquetes de `Contents/Applications`. Funciona
-sin activar las extensiones de Raycast ni los comandos de shell. TinycastKit
-sigue en la [hoja de ruta](https://tinycast.dev/roadmap/). Este proyecto es una
-aplicación independiente y no se instala desde el panel de extensiones.
+This standalone app uses Tinycast's [app launcher](https://tinycast.dev/docs/launcher/),
+which also indexes the helpers in `Contents/Applications`. You can leave Raycast
+extensions and shell commands disabled. TinycastKit is on the
+[Tinycast roadmap](https://tinycast.dev/roadmap/). The app installs directly
+in your Applications folder, outside the Extensions panel.
 
-La firma es ad hoc. Apple no ha notarizado el paquete, por lo que macOS puede
-bloquear una descarga. Puedes compilar la aplicación desde el código fuente.
-Para desinstalarla, mueve **Password Generator.app** a la Papelera.
+The app uses ad hoc signing. Apple has not notarized it, so macOS may block
+a downloaded copy. You can also build it locally from source.
 
-## Uso
+To uninstall, move **Password Generator.app** to the Trash.
 
-Usa el ojo para ver u ocultar el resultado, **⌘R** para renovarlo y **Intro**
-para copiarlo. **⌘,** abre las preferencias de copia rápida, cierre automático
-y persistencia de longitud, opciones y formato. Las preferencias se guardan
-localmente. El formato puede incluir texto literal, por lo que conviene evitar
-secretos personales en la plantilla.
+## Usage
 
-El editor permite combinar bloques con separadores, por ejemplo
+Click the eye icon to show or hide the password. Press **⌘R** to generate a
+new one and **Return** to copy it.
+
+Press **⌘,** to configure quick copy, close the window after copying, or choose
+whether to remember the length, character options, and custom format. The app
+saves these preferences locally. Avoid putting secrets in a custom format
+because the app can save its literal text along with the placeholders.
+
+### Memorable passwords
+
+Combine placeholders with separators to create a template such as
 `{word:capitalize}-{word}-{word}-{word}-{number:4}{symbol}`.
 
-| Bloque | Contenido |
+| Placeholder | Output |
 | --- | --- |
-| `{word}` | Palabra en mayúsculas o minúsculas, sin repetir en el mismo resultado. |
-| `{word:uppercase}`, `{word:lowercase}`, `{word:capitalize}` | Cambia las mayúsculas de una palabra. |
-| `{number:4}` | Cuatro dígitos entre 2 y 9. |
-| `{symbol:2}` | Dos símbolos de la extensión original. |
-| `{random:8}` | Ocho caracteres del alfabeto combinado. |
+| `{word}` | A word in randomly chosen uppercase or lowercase. Words never repeat within a single password. |
+| `{word:uppercase}`, `{word:lowercase}`, `{word:capitalize}` | A word in uppercase, lowercase, or with the first letter capitalized. |
+| `{number:4}` | Four digits from 2 to 9. |
+| `{symbol:2}` | Two symbols from the original extension's symbol set. |
+| `{random:8}` | Eight characters drawn from letters, digits, and symbols. |
 
-Si omites la cantidad se genera un carácter. Los formatos admiten hasta 256
-bytes UTF-8 y 1.024 caracteres de salida. Se rechazan los bloques desconocidos,
-las cantidades inválidas y las plantillas sin ningún bloque aleatorio.
+Omitting the count from `{number}`, `{symbol}`, or `{random}` produces one
+character. Templates can contain up to 256 UTF-8 bytes and produce up to
+1,024 characters. The editor rejects unknown placeholders, invalid counts,
+and templates without a random component.
 
-## Privacidad
+## Privacy
 
-La generación utiliza [SystemRandomNumberGenerator](https://developer.apple.com/documentation/swift/systemrandomnumbergenerator).
-La aplicación no guarda las contraseñas generadas en sus preferencias ni las
-muestra en las notificaciones. Marca el portapapeles como
-[confidencial](https://nspasteboard.org/) y limita la copia al Mac actual.
-Otras aplicaciones con acceso al portapapeles podrían leerlo. El valor permanece
-hasta que se sustituya. Las pruebas utilizan un portapapeles separado.
+The app uses Swift's [SystemRandomNumberGenerator](https://developer.apple.com/documentation/swift/systemrandomnumbergenerator).
+It never saves generated passwords in preferences or displays them in
+notifications. It marks clipboard entries as [confidential](https://nspasteboard.org/)
+and limits copying to the current Mac. Other apps with clipboard access may
+still read the password. It stays on the clipboard until you replace it.
+Tests use a separate clipboard.
 
-## Compilación y pruebas
+## Build and test
 
-Con Xcode completo, Swift 6 y un Mac con Apple Silicon, ejecuta desde la raíz:
+On an Apple silicon Mac with the full Xcode installation and Swift 6, run
+these commands from the repository root.
 
 ```sh
 ./scripts/build.sh
 ./scripts/test.sh
 ```
 
-El ZIP y su suma SHA-256 se crean en `release/`. Los tests comprueban las
-opciones del generador, el diccionario, los formatos inválidos, la copia
-confidencial, los ajustes y los tres paquetes de aplicación tras descomprimir.
+The build writes the ZIP archive and its SHA-256 checksum to `release/`.
+Tests cover generator options, the word list, invalid templates, confidential
+clipboard handling, and preferences. They also verify all three app bundles
+after extraction.
 
-## Procedencia
+## Credits and license
 
-Fork independiente de [Password Generator](https://github.com/raycast/extensions/tree/f84dbbf4808bfbd5c1f2bb814326d2317e539a41/extensions/password-generator)
-de Joshua Iz y sus colaboradores. La rama `upstream` conserva la historia
-filtrada del subdirectorio de Raycast, con el SHA original en cada mensaje.
-La rama `main` contiene la adaptación a Swift, el icono y las 370.104 palabras
-del original en texto plano. Consulta el [historial original](UPSTREAM-CHANGELOG.md)
-y la [licencia MIT](LICENSE).
+This is an independent fork of [Password Generator](https://github.com/raycast/extensions/tree/f84dbbf4808bfbd5c1f2bb814326d2317e539a41/extensions/password-generator)
+by Joshua Iz and contributors. The `upstream` branch preserves the history of
+the original Raycast extension directory. Each commit message includes the
+original commit SHA.
+
+The `main` branch contains the Swift port, the original icon, and all 370,104
+words from the original dictionary as plain text. See the
+[upstream changelog](UPSTREAM-CHANGELOG.md) and [MIT license](LICENSE).
